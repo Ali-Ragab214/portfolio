@@ -1,5 +1,6 @@
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react'
 import ProjectGallery from './ProjectGallery'
+import WatchCard from './ui/WatchCard'
 
 const highlightIcon = (
   <svg viewBox="0 0 12 12" className="mt-1.5 size-3 shrink-0 text-amber" aria-hidden="true">
@@ -9,7 +10,7 @@ const highlightIcon = (
 
 export default function ProjectCard({ project }) {
   return (
-    <article className="group relative overflow-hidden border border-white/10 bg-carbon p-6 sm:p-9">
+    <WatchCard as="article" cut="24px" className="group" bodyClassName="relative overflow-hidden p-6 sm:p-9">
       <span
         className="pointer-events-none absolute -top-5 right-4 font-display text-[6.5rem] leading-none font-bold text-amber/[0.06] select-none sm:text-[8.5rem]"
         aria-hidden="true"
@@ -87,6 +88,6 @@ export default function ProjectCard({ project }) {
       <div className="relative mt-8">
         <ProjectGallery project={project} />
       </div>
-    </article>
+    </WatchCard>
   )
 }

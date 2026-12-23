@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowDown, Download, Github, Linkedin, Mail, MapPin, Phone, UserRound } from 'lucide-react'
 import { MARQUEE_ITEMS, PROFILE, SOCIALS } from '../data/data'
 import Magnetic from './ui/Magnetic'
+import WatchCard from './ui/WatchCard'
 import { EASE } from './ui/motion'
 
 const container = {
@@ -130,7 +131,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
           className="relative mx-auto w-full max-w-sm lg:max-w-none"
         >
-          <div className="plate relative aspect-[4/5] overflow-hidden border border-white/10 bg-carbon">
+          <WatchCard cut="30px" bodyClassName="relative aspect-[4/5] overflow-hidden">
             {PROFILE.photo ? (
               <img
                 src={PROFILE.photo}
@@ -152,7 +153,7 @@ export default function Hero() {
             />
             <span className="absolute top-4 left-4 size-5 border-t border-l border-amber/80" aria-hidden="true" />
             <span className="absolute right-4 bottom-4 size-5 border-r border-b border-amber/80" aria-hidden="true" />
-          </div>
+          </WatchCard>
 
           <motion.div
             initial={{ opacity: 0, y: 14 }}

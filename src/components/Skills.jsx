@@ -2,6 +2,7 @@ import { BrainCircuit, Code2, Database, FlaskConical, LayoutTemplate, Server, Te
 import { SKILL_CATEGORIES } from '../data/data'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
+import WatchCard from './ui/WatchCard'
 
 const ICONS = {
   code: Code2,
@@ -29,7 +30,7 @@ export default function Skills() {
 
             return (
               <Reveal key={category.id} delay={index * 0.05} y={28} className="h-full">
-                <article className="notch border border-white/10 bg-carbon p-6">
+                <WatchCard as="article" cut="16px" bodyClassName="p-6" className="group">
                   <header className="flex items-center gap-3">
                     <span className="notch-sm grid size-10 place-items-center border border-amber/25 bg-amber/10 text-amber transition-colors duration-300 group-hover:border-amber/60">
                       <Icon size={19} aria-hidden="true" />
@@ -46,7 +47,7 @@ export default function Skills() {
                       </li>
                     ))}
                   </ul>
-                </article>
+                </WatchCard>
               </Reveal>
             )
           })}

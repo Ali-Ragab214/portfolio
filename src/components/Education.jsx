@@ -2,6 +2,7 @@ import { GraduationCap, Globe } from 'lucide-react'
 import { EDUCATION, LANGUAGES } from '../data/data'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
+import WatchCard from './ui/WatchCard'
 
 export default function Education() {
   return (
@@ -52,7 +53,7 @@ export default function Education() {
 
         <Reveal delay={0.12}>
           <div className="mt-16 md:max-w-3xl">
-            <div className="flex flex-wrap items-center gap-4 border border-white/10 bg-carbon p-6">
+            <WatchCard cut="18px" bodyClassName="flex flex-wrap items-center gap-4 p-6">
               <p className="flex items-center gap-2 font-mono text-xs tracking-widest text-mist uppercase">
                 <Globe size={16} className="text-amber" aria-hidden="true" />
                 Languages
@@ -69,7 +70,7 @@ export default function Education() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </WatchCard>
           </div>
         </Reveal>
       </div>

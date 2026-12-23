@@ -4,6 +4,7 @@ import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react
 import { PROFILE, SOCIALS } from '../data/data'
 import Magnetic from './ui/Magnetic'
 import Reveal from './ui/Reveal'
+import WatchCard from './ui/WatchCard'
 import { EASE } from './ui/motion'
 
 const heading = ["Let's", 'build', 'something', 'together.']
@@ -45,7 +46,7 @@ function EmailCard({ channel }) {
   }
 
   return (
-    <div className="notch-sm flex h-full items-center gap-4 border border-white/10 bg-carbon p-5">
+    <WatchCard cut="14px" bodyClassName="flex h-full items-center gap-4 p-5">
       <span className="notch-sm grid size-11 shrink-0 place-items-center border border-amber/25 bg-amber/10 text-amber">
         <channel.Icon size={18} aria-hidden="true" />
       </span>
@@ -66,7 +67,7 @@ function EmailCard({ channel }) {
       >
         {copied ? <Check size={15} className="text-amber" aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
       </button>
-    </div>
+    </WatchCard>
   )
 }
 
@@ -91,14 +92,16 @@ function ChannelCard({ channel }) {
     </>
   )
 
-  const classes = 'notch-sm flex h-full w-full items-center gap-4 border border-white/10 bg-carbon p-5'
+  const classes = 'w-full'
 
   return channel.href ? (
-    <a href={channel.href} className={classes}>
+    <WatchCard as="a" href={channel.href} cut="14px" bodyClassName="flex h-full items-center gap-4 p-5" className={classes}>
       {inner}
-    </a>
+    </WatchCard>
   ) : (
-    <div className={classes}>{inner}</div>
+    <WatchCard cut="14px" bodyClassName="flex h-full items-center gap-4 p-5" className={classes}>
+      {inner}
+    </WatchCard>
   )
 }
 

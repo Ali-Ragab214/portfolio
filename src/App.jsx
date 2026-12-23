@@ -8,6 +8,7 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import SpotlightCursor from './components/SpotlightCursor'
+import SiteBackdrop from './components/SiteBackdrop'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         >
           Skip to content
         </a>
+        <SiteBackdrop />
         <SpotlightCursor />
         <Navbar />
         <main className="relative z-10">
