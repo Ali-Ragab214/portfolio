@@ -145,6 +145,67 @@ svg.lucide {
   filter: drop-shadow(0 0 12px rgb(242 163 58 / 0.42));
 }
 
+/* Spotlight cursor — only mounted/enabled on fine-pointer devices. */
+@media (hover: hover) and (pointer: fine) {
+  html.watch-cursor,
+  html.watch-cursor * {
+    cursor: none !important;
+  }
+}
+
+.watch-cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+html[data-watch-cursor="off"] .watch-cursor-layer {
+  opacity: 0;
+}
+
+.watch-cursor-grid {
+  z-index: 0;
+  width: 720px;
+  height: 720px;
+  background-image:
+    radial-gradient(circle at center, rgb(242 163 58 / 0.08), transparent 58%),
+    linear-gradient(to right, rgb(242 163 58 / 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 163 58 / 0.24) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 36%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 36%, transparent 68%);
+  opacity: 0.45;
+}
+
+.watch-cursor-lamp {
+  z-index: 45;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(
+    circle,
+    rgb(242 163 58 / 0.16) 0%,
+    rgb(242 163 58 / 0.05) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+.watch-cursor-core {
+  z-index: 60;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgb(255 196 107 / 0.95);
+  box-shadow: 0 0 14px 4px rgb(242 163 58 / 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -152,6 +213,9 @@ svg.lucide {
   .animate-marquee,
   .animate-orbit {
     animation: none !important;
+  }
+  .watch-cursor-layer {
+    transition: none;
   }
   *,
   *::before,
