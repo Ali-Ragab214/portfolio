@@ -1,4 +1,4 @@
-import { BrainCircuit, Code2, Database, FlaskConical, LayoutTemplate, Server, TerminalSquare } from 'lucide-react'
+import { BrainCircuit, Code2, Database, FlaskConical, LayoutTemplate, Server, ShieldCheck, TerminalSquare } from 'lucide-react'
 import { SKILL_CATEGORIES } from '../data/data'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
@@ -12,6 +12,7 @@ const ICONS = {
   terminal: TerminalSquare,
   layout: LayoutTemplate,
   server: Server,
+  shield: ShieldCheck,
 }
 
 export default function Skills() {

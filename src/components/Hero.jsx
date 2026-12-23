@@ -68,9 +68,9 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-6 font-display text-xl font-medium text-bone/90 sm:text-2xl">
-            Backend Software Engineer
+            {PROFILE.title}
             <span className="mt-2 block font-mono text-sm font-normal tracking-wider text-amber sm:text-base">
-              Java · Spring Boot · AI Systems
+              {PROFILE.specialties}
             </span>
           </motion.p>
 

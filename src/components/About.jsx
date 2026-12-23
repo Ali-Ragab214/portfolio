@@ -92,7 +92,7 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="About"
-          title="Backend engineering, done properly."
+          title="Software engineering, done properly."
         />
 
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
