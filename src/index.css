@@ -342,6 +342,19 @@ svg.lucide {
   }
 }
 
+/* Lightbox */
+.lightbox-in {
+  animation: lightbox-fade 0.18s ease-out;
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Spotlight cursor — only mounted/enabled on fine-pointer devices. */
 @media (hover: hover) and (pointer: fine) {
   html.watch-cursor,
@@ -419,7 +432,8 @@ html[data-watch-cursor="off"] .watch-cursor-layer {
     display: none;
   }
   .flow-step:not(:last-child)::after,
-  .flow-node-icon {
+  .flow-node-icon,
+  .lightbox-in {
     animation: none !important;
   }
   .watch-cursor-layer {
