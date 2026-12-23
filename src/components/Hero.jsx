@@ -49,6 +49,17 @@ export default function Hero() {
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.p
             variants={item}
+            className="mb-4 flex items-center font-mono text-xs whitespace-nowrap text-amber-soft sm:text-[13px]"
+          >
+            <span className="sr-only">GET /ali → 200 OK</span>
+            <span className="hero-type-text" aria-hidden="true">
+              GET /ali → 200 OK
+            </span>
+            <span className="hero-type-caret" aria-hidden="true" />
+          </motion.p>
+
+          <motion.p
+            variants={item}
             className="notch-sm inline-flex items-center gap-2.5 border border-amber/25 bg-carbon/70 px-4 py-1.5 font-mono text-xs tracking-wide text-mist"
           >
             <span className="relative flex size-2">
@@ -139,7 +150,7 @@ export default function Hero() {
                 width={640}
                 height={800}
                 fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-cover object-center saturate-[0.88]"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
               />
             ) : (
               <div className="night-grid flex h-full w-full flex-col items-center justify-center gap-4 text-mist">
@@ -148,7 +159,7 @@ export default function Hero() {
               </div>
             )}
             <div
-              className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[20%] bg-gradient-to-t from-ink/95 via-ink/40 to-transparent"
               aria-hidden="true"
             />
             <span className="absolute top-4 left-4 size-5 border-t border-l border-amber/80" aria-hidden="true" />
