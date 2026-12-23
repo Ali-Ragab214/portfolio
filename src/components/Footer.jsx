@@ -5,13 +5,18 @@ import Magnetic from './ui/Magnetic'
 export default function Footer() {
   const year = new Date().getFullYear()
 
+  const scrollToTop = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
   return (
-    <footer className="border-t border-white/5 py-10">
+    <footer className="relative z-10 border-t border-white/8 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 sm:flex-row sm:px-8">
         <div className="text-center sm:text-left">
           <p className="font-display font-semibold text-bone">
             {PROFILE.name}
-            <span className="text-lime">.</span>
+            <span className="text-amber">.</span>
           </p>
           <p className="mt-1 text-xs text-mist">
             © {year} — Built with React, Tailwind &amp; Framer Motion.
@@ -24,7 +29,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub profile"
-            className="grid size-10 place-items-center rounded-full border border-white/10 text-mist transition-all duration-300 hover:border-lime/50 hover:text-lime"
+            className="notch-sm grid size-10 place-items-center border border-white/10 text-mist transition-all duration-300 hover:border-amber/60 hover:text-amber"
           >
             <Github size={17} aria-hidden="true" />
           </a>
@@ -33,7 +38,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn profile"
-            className="grid size-10 place-items-center rounded-full border border-white/10 text-mist transition-all duration-300 hover:border-coral/50 hover:text-coral"
+            className="notch-sm grid size-10 place-items-center border border-white/10 text-mist transition-all duration-300 hover:border-amber/60 hover:text-amber"
           >
             <Linkedin size={17} aria-hidden="true" />
           </a>
@@ -41,9 +46,9 @@ export default function Footer() {
           <Magnetic strength={0.4}>
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={scrollToTop}
               aria-label="Back to top"
-              className="group grid size-11 place-items-center rounded-full bg-carbon text-bone shadow-lg ring-1 ring-white/10 transition-colors duration-300 hover:bg-lime hover:text-ink"
+              className="notch-sm glow-amber grid size-11 place-items-center border border-white/10 bg-carbon text-bone transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-ink"
             >
               <ArrowUp size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
             </button>

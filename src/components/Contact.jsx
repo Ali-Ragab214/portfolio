@@ -4,6 +4,7 @@ import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react
 import { PROFILE, SOCIALS } from '../data/data'
 import Magnetic from './ui/Magnetic'
 import Reveal from './ui/Reveal'
+import WatchCard from './ui/WatchCard'
 import { EASE } from './ui/motion'
 
 const heading = ["Let's", 'build', 'something', 'together.']
@@ -45,15 +46,15 @@ function EmailCard({ channel }) {
   }
 
   return (
-    <div className="group relative flex h-full items-center gap-4 rounded-2xl border border-white/8 bg-coal/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-lime/30 hover:shadow-[0_8px_32px_rgb(198_255_74/0.08)]">
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-lime/25 bg-lime/10">
-        <channel.Icon size={18} className="text-lime" aria-hidden="true" />
+    <WatchCard cut="14px" bodyClassName="flex h-full items-center gap-4 p-5">
+      <span className="notch-sm grid size-11 shrink-0 place-items-center border border-amber/25 bg-amber/10 text-amber">
+        <channel.Icon size={18} aria-hidden="true" />
       </span>
       <div className="min-w-0">
         <p className="font-mono text-xs tracking-widest text-mist uppercase">{channel.label}</p>
         <a
           href={channel.href}
-          className="block truncate text-sm font-medium text-bone transition-colors hover:text-lime"
+          className="block truncate text-sm font-medium text-bone transition-colors hover:text-amber"
         >
           {channel.value}
         </a>
@@ -62,55 +63,62 @@ function EmailCard({ channel }) {
         type="button"
         onClick={copyEmail}
         aria-label={copied ? 'Email copied' : 'Copy email address'}
-        className="ml-auto grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 text-mist transition-colors hover:border-lime/50 hover:text-lime"
+        className="notch-sm ml-auto grid size-9 shrink-0 place-items-center border border-white/10 text-mist transition-colors hover:border-amber/50 hover:text-amber"
       >
-        {copied ? <Check size={15} className="text-lime" aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+        {copied ? <Check size={15} className="text-amber" aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
       </button>
-    </div>
+    </WatchCard>
   )
 }
 
 function ChannelCard({ channel }) {
   if (channel.copyable) return <EmailCard channel={channel} />
+
+  const isAccent = channel.label === 'Phone'
+
   const inner = (
     <>
       <span
-        className={`grid size-11 shrink-0 place-items-center rounded-xl border ${
-          channel.label === 'Phone' ? 'border-coral/25 bg-coral/10' : 'border-white/15 bg-white/[0.04]'
+        className={`notch-sm grid size-11 shrink-0 place-items-center border ${
+          isAccent ? 'border-amber/25 bg-amber/10 text-amber' : 'border-white/12 bg-white/[0.03] text-bone'
         }`}
       >
-        <channel.Icon size={18} className={channel.label === 'Phone' ? 'text-coral' : 'text-bone'} aria-hidden="true" />
+        <channel.Icon size={18} aria-hidden="true" />
       </span>
-      <div>
+      <div className="min-w-0 text-left">
         <p className="font-mono text-xs tracking-widest text-mist uppercase">{channel.label}</p>
         <p className="text-sm font-medium text-bone">{channel.value}</p>
       </div>
     </>
   )
 
-  const classes =
-    'flex items-center gap-4 rounded-2xl border border-white/8 bg-coal/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-coral/30 hover:shadow-[0_8px_32px_rgb(255_107_87/0.08)] h-full w-full text-left'
+  const classes = 'w-full'
 
   return channel.href ? (
-    <a href={channel.href} className={classes}>
+    <WatchCard as="a" href={channel.href} cut="14px" bodyClassName="flex h-full items-center gap-4 p-5" className={classes}>
       {inner}
-    </a>
+    </WatchCard>
   ) : (
-    <div className={`${classes} cursor-default`}>{inner}</div>
+    <WatchCard cut="14px" bodyClassName="flex h-full items-center gap-4 p-5" className={classes}>
+      {inner}
+    </WatchCard>
   )
 }
 
 export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-24 md:py-36">
-      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" aria-hidden="true" />
-      <div className="animate-float-slow absolute -bottom-24 left-1/4 size-96 rounded-full bg-coral/10 blur-[120px]" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_45%,rgb(242_163_58/0.07),transparent_70%)]"
+        aria-hidden="true"
+      />
 
       <div className="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
         <Reveal>
-          <p className="flex items-center justify-center gap-2 font-mono text-sm tracking-widest text-mist uppercase">
-            <span className="inline-block size-1.5 rounded-full bg-lime" aria-hidden="true" />
+          <p className="flex items-center justify-center gap-2.5 font-mono text-sm tracking-[0.22em] text-mist uppercase">
+            <span className="h-px w-6 bg-amber/70" aria-hidden="true" />
             Get in touch
+            <span className="h-px w-6 bg-amber/70" aria-hidden="true" />
           </p>
         </Reveal>
 
@@ -121,10 +129,10 @@ export default function Contact() {
           {heading.map((word, i) => (
             <motion.span
               key={word}
-              initial={{ opacity: 0, y: 28, rotateX: 45 }}
+              initial={{ opacity: 0, y: 26, rotateX: 40 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true, amount: 0.7 }}
-              transition={{ duration: 0.6, delay: i * 0.09, ease: EASE }}
+              transition={{ duration: 0.55, delay: i * 0.08, ease: EASE }}
               className={`mr-[0.28em] inline-block ${i === heading.length - 1 ? 'text-gradient' : ''}`}
               aria-hidden="true"
             >
@@ -133,18 +141,18 @@ export default function Contact() {
           ))}
         </h2>
 
-        <Reveal delay={0.2}>
+        <Reveal delay={0.15}>
           <p className="mx-auto mt-6 max-w-xl leading-relaxed text-mist">
             Backend roles, freelance APIs, AI integrations, or a good conversation about system design — my inbox is always open.
           </p>
         </Reveal>
 
-        <Reveal delay={0.3}>
+        <Reveal delay={0.22}>
           <div className="mt-8">
             <Magnetic strength={0.35}>
               <a
                 href={SOCIALS.email}
-                className="inline-flex items-center gap-2.5 rounded-full bg-lime px-9 py-4 font-display text-lg font-bold text-ink transition-shadow duration-300 hover:shadow-[0_0_44px_rgb(198_255_74/0.45)]"
+                className="notch glow-amber inline-flex items-center gap-2.5 bg-amber px-9 py-4 font-display text-lg font-bold text-ink hover:bg-amber-soft"
               >
                 <Mail size={20} aria-hidden="true" />
                 Say Hello
@@ -155,13 +163,13 @@ export default function Contact() {
 
         <div className="mx-auto mt-14 grid max-w-3xl gap-4 sm:grid-cols-3">
           {channels.map((channel, i) => (
-            <Reveal key={channel.label} delay={0.15 + i * 0.08} className="h-full">
+            <Reveal key={channel.label} delay={0.15 + i * 0.07} className="h-full">
               <ChannelCard channel={channel} />
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={0.4}>
+        <Reveal delay={0.3}>
           <div className="mt-10 flex items-center justify-center gap-4">
             <Magnetic strength={0.4}>
               <a
@@ -169,7 +177,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
-                className="grid size-12 place-items-center rounded-full border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-lime/50 hover:text-lime"
+                className="notch-sm grid size-12 place-items-center border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
               >
                 <Github size={20} aria-hidden="true" />
               </a>
@@ -180,7 +188,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
-                className="grid size-12 place-items-center rounded-full border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-coral/50 hover:text-coral"
+                className="notch-sm grid size-12 place-items-center border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
               >
                 <Linkedin size={20} aria-hidden="true" />
               </a>

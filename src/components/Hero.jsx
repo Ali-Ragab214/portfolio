@@ -1,23 +1,18 @@
-import { useRef } from 'react'
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useSpring,
-} from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowDown, Download, Github, Linkedin, Mail, MapPin, Phone, UserRound } from 'lucide-react'
 import { MARQUEE_ITEMS, PROFILE, SOCIALS } from '../data/data'
 import Magnetic from './ui/Magnetic'
+import WatchCard from './ui/WatchCard'
 import { EASE } from './ui/motion'
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
 }
 
 const item = {
-  hidden: { opacity: 0, y: 34 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 }
 
 const socialLinks = [
@@ -28,59 +23,65 @@ const socialLinks = [
 ]
 
 export default function Hero() {
-  const sectionRef = useRef(null)
-  const mx = useMotionValue(-600)
-  const my = useMotionValue(-600)
-  const sx = useSpring(mx, { stiffness: 60, damping: 22 })
-  const sy = useSpring(my, { stiffness: 60, damping: 22 })
-  const spotlight = useMotionTemplate`radial-gradient(560px circle at ${sx}px ${sy}px, rgb(198 255 74 / 0.06), transparent 65%)`
-
-  const handleMouseMove = (event) => {
-    const rect = sectionRef.current?.getBoundingClientRect()
-    if (!rect) return
-    mx.set(event.clientX - rect.left)
-    my.set(event.clientY - rect.top)
-  }
-
   return (
-    <section
-      id="home"
-      ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen flex-col overflow-hidden pt-16 md:pt-20"
-    >
-      {/* animated backdrop */}
-      <div className="pointer-events-none bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" aria-hidden="true" />
-      <div className="pointer-events-none animate-float-slow absolute -top-32 -left-24 size-[28rem] rounded-full bg-lime/15 blur-[120px]" aria-hidden="true" />
-      <div className="pointer-events-none animate-float-slower absolute top-1/3 -right-32 size-[26rem] rounded-full bg-coral/15 blur-[120px]" aria-hidden="true" />
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: spotlight }} aria-hidden="true" />
+    <section id="home" className="relative flex min-h-screen flex-col overflow-hidden pt-16 md:pt-20">
+      {/* abstract watch-dial backdrop, original geometry */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgb(242_163_58/0.09),transparent_62%)]" />
+        <svg
+          viewBox="0 0 600 600"
+          fill="none"
+          stroke="currentColor"
+          className="absolute top-24 -right-56 hidden size-[38rem] text-amber/25 md:block lg:-right-44 lg:size-[46rem]"
+        >
+          <g className="origin-center animate-orbit">
+            <circle cx="300" cy="300" r="286" strokeWidth="1.5" strokeDasharray="1 9" />
+            <circle cx="300" cy="300" r="238" strokeWidth="1" opacity="0.55" strokeDasharray="30 12" />
+            <path d="M300 6v34M300 560v34M6 300h34M560 300h34" strokeWidth="1.5" />
+          </g>
+          <circle cx="300" cy="300" r="190" strokeWidth="1" opacity="0.45" />
+          <path d="M300 110v380M110 300h380" strokeWidth="1" opacity="0.25" />
+        </svg>
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber/35 to-transparent" />
+      </div>
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-10">
+      <div className="relative mx-auto grid w-full max-w-6xl flex-1 items-center gap-16 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-12">
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.p
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-carbon/80 px-4 py-1.5 font-mono text-xs tracking-wide text-mist"
+            className="mb-4 flex items-center font-mono text-xs whitespace-nowrap text-amber-soft sm:text-[13px]"
+          >
+            <span className="sr-only">GET /ali → 200 OK</span>
+            <span className="hero-type-text" aria-hidden="true">
+              GET /ali → 200 OK
+            </span>
+            <span className="hero-type-caret" aria-hidden="true" />
+          </motion.p>
+
+          <motion.p
+            variants={item}
+            className="notch-sm inline-flex items-center gap-2.5 border border-amber/25 bg-carbon/70 px-4 py-1.5 font-mono text-xs tracking-wide text-mist"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-lime" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-amber" />
             </span>
             Open to backend &amp; AI opportunities
           </motion.p>
 
           <motion.h1
             variants={item}
-            className="mt-7 font-display text-5xl leading-[1.02] font-bold tracking-tight sm:text-6xl xl:text-7xl"
+            className="mt-7 font-display text-5xl leading-[0.98] font-bold tracking-tight sm:text-6xl xl:text-7xl"
           >
             Ali Ragab
             <br />
             <span className="text-gradient">Ghonim</span>
           </motion.h1>
 
-          <motion.p variants={item} className="mt-5 font-display text-xl font-medium text-bone/90 sm:text-2xl">
-            Backend Software Engineer
-            <span className="mt-1 block font-mono text-sm font-normal tracking-wider text-lime sm:text-base">
-              Java · Spring Boot · AI Systems
+          <motion.p variants={item} className="mt-6 font-display text-xl font-medium text-bone/90 sm:text-2xl">
+            {PROFILE.title}
+            <span className="mt-2 block font-mono text-sm font-normal tracking-wider text-amber sm:text-base">
+              {PROFILE.specialties}
             </span>
           </motion.p>
 
@@ -88,8 +89,8 @@ export default function Hero() {
             {PROFILE.tagline}
           </motion.p>
 
-          <motion.div variants={item} className="mt-4 flex items-center gap-2 text-sm text-mist">
-            <MapPin size={16} className="text-coral" aria-hidden="true" />
+          <motion.div variants={item} className="mt-5 flex items-center gap-2 text-sm text-mist">
+            <MapPin size={16} className="text-amber" aria-hidden="true" />
             {PROFILE.location}
           </motion.div>
 
@@ -97,7 +98,7 @@ export default function Hero() {
             <Magnetic>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-lime px-7 py-3.5 font-semibold text-ink transition-shadow duration-300 hover:shadow-[0_0_36px_rgb(198_255_74/0.4)]"
+                className="notch glow-amber group inline-flex items-center gap-2 bg-amber px-7 py-3.5 font-semibold text-ink hover:bg-amber-soft"
               >
                 View Projects
                 <ArrowDown size={18} className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -107,7 +108,7 @@ export default function Hero() {
               <a
                 href={PROFILE.cvPath}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-semibold text-bone transition-colors duration-300 hover:border-lime/50 hover:text-lime"
+                className="notch inline-flex items-center gap-2 border border-white/15 bg-white/[0.02] px-7 py-3.5 font-semibold text-bone transition-colors duration-300 hover:border-amber/60 hover:text-amber"
               >
                 <Download size={18} aria-hidden="true" />
                 Download CV
@@ -124,7 +125,7 @@ export default function Hero() {
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel={href.startsWith('http') ? 'noreferrer' : undefined}
                     aria-label={label}
-                    className="grid size-11 place-items-center rounded-full border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-lime/50 hover:text-lime hover:shadow-[0_0_20px_rgb(198_255_74/0.2)]"
+                    className="notch-sm grid size-11 place-items-center border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
                   >
                     <Icon size={18} aria-hidden="true" />
                   </a>
@@ -136,13 +137,12 @@ export default function Hero() {
 
         {/* photo slot — swap in /public/images/profile.jpg and set PROFILE.photo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
+          transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
           className="relative mx-auto w-full max-w-sm lg:max-w-none"
         >
-          <div className="absolute -inset-1 animate-[spin_9s_linear_infinite] rounded-[2.2rem] bg-[conic-gradient(from_0deg,#c6ff4a,#ff6b57_38%,transparent_62%,#c6ff4a)] opacity-50 blur-[6px]" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-carbon">
+          <WatchCard cut="30px" bodyClassName="relative aspect-[4/5] overflow-hidden">
             {PROFILE.photo ? (
               <img
                 src={PROFILE.photo}
@@ -150,30 +150,35 @@ export default function Hero() {
                 width={640}
                 height={800}
                 fetchPriority="high"
-                className="h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
               />
             ) : (
-              <div className="bg-grid flex h-full w-full flex-col items-center justify-center gap-4 text-mist">
+              <div className="night-grid flex h-full w-full flex-col items-center justify-center gap-4 text-mist">
                 <UserRound size={72} strokeWidth={1.25} aria-hidden="true" />
                 <p className="font-mono text-xs tracking-widest uppercase">Your photo goes here</p>
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
-          </div>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[20%] bg-gradient-to-t from-ink/95 via-ink/40 to-transparent"
+              aria-hidden="true"
+            />
+            <span className="absolute top-4 left-4 size-5 border-t border-l border-amber/80" aria-hidden="true" />
+            <span className="absolute right-4 bottom-4 size-5 border-r border-b border-amber/80" aria-hidden="true" />
+          </WatchCard>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.6, ease: EASE }}
-            className="glass absolute -right-3 top-8 rounded-xl border border-white/10 px-4 py-2 font-mono text-xs text-lime shadow-lg sm:-right-6"
+            transition={{ delay: 0.95, duration: 0.55, ease: EASE }}
+            className="notch-sm absolute top-8 -right-3 border border-amber/35 bg-ink/90 px-4 py-2 font-mono text-xs text-amber-soft sm:-right-6"
           >
             spring boot 3.x
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3, duration: 0.6, ease: EASE }}
-            className="animate-float-slow glass absolute -left-3 bottom-10 rounded-xl border border-white/10 px-4 py-2 font-mono text-xs text-coral shadow-lg sm:-left-6"
+            transition={{ delay: 1.1, duration: 0.55, ease: EASE }}
+            className="notch-sm absolute bottom-10 -left-3 border border-white/15 bg-ink/90 px-4 py-2 font-mono text-xs text-bone/80 sm:-left-6"
           >
             system design
           </motion.div>
@@ -184,15 +189,15 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="relative border-y border-white/5 py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+        transition={{ delay: 1.1, duration: 0.7 }}
+        className="relative border-y border-white/8 py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
         aria-hidden="true"
       >
         <div className="flex w-max animate-marquee gap-8">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((tech, i) => (
             <span key={i} className="flex items-center gap-8 font-mono text-sm whitespace-nowrap text-mist">
               {tech}
-              <span className="size-1 rounded-full bg-lime/70" />
+              <span className="size-1.5 rotate-45 bg-amber/70" />
             </span>
           ))}
         </div>

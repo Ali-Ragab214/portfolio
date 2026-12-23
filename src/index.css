@@ -1,21 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #07070c;
-  --color-coal: #0d0d15;
-  --color-carbon: #14141f;
-  --color-bone: #f2f2ec;
-  --color-mist: #9b9eab;
-  --color-lime: #c6ff4a;
-  --color-coral: #ff6b57;
+  --color-ink: #04070f;
+  --color-coal: #0a101c;
+  --color-carbon: #101a2c;
+  --color-bone: #f2ede3;
+  --color-mist: #b9c4d6;
+  --color-amber: #f2a33c;
+  --color-amber-soft: #ffc46b;
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-float-slow: float-slow 11s ease-in-out infinite;
-  --animate-float-slower: float-slow 16s ease-in-out -6s infinite reverse;
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-orbit: orbit 90s linear infinite;
 
   @keyframes marquee {
     from {
@@ -25,13 +24,9 @@
       transform: translateX(-50%);
     }
   }
-  @keyframes float-slow {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(4%, -6%, 0) scale(1.08);
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
     }
   }
 }
@@ -39,18 +34,28 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  background-color: var(--color-ink);
 }
 
 body {
   background-color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse 85% 50% at 50% -12%, rgb(242 163 58 / 0.07), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 92% 18%, rgb(64 92 146 / 0.11), transparent 68%);
+  background-attachment: fixed;
   color: var(--color-bone);
   font-family: var(--font-body);
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--color-lime);
+  background-color: var(--color-amber);
   color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
@@ -60,19 +65,23 @@ body {
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--color-mist) 30%, transparent);
-  border-radius: 8px;
+  background: rgb(154 166 186 / 0.28);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--color-lime) 55%, transparent);
+  background: rgb(242 163 58 / 0.6);
+}
+
+svg.lucide {
+  stroke-width: 1.6;
 }
 
 @utility text-gradient {
   background-image: linear-gradient(
     100deg,
-    var(--color-lime) 5%,
-    #eaffb0 45%,
-    var(--color-coral) 95%
+    var(--color-amber-soft) 0%,
+    var(--color-amber) 56%,
+    #c47c22 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -80,21 +89,355 @@ body {
 }
 
 @utility glass {
-  background-color: color-mix(in oklab, var(--color-coal) 72%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  background-color: color-mix(in oklab, var(--color-ink) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-@utility bg-grid {
+@utility night-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgb(242 163 58 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 163 58 / 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
+}
+
+/* Chamfered card: outer frame is the edge, inner body is the surface.
+   drop-shadow on the wrapper follows the clipped silhouette on hover. */
+.watch-card {
+  --cut: 18px;
+  position: relative;
+  display: flex;
+  height: 100%;
+  filter: drop-shadow(0 0 0 rgb(242 163 58 / 0));
+  transition:
+    filter 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.watch-card:hover {
+  filter: drop-shadow(0 0 11px rgb(242 163 58 / 0.32));
+}
+
+.watch-card-frame {
+  display: flex;
+  width: 100%;
+  padding: 1px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+  background: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.14),
+    rgb(255 255 255 / 0.05) 45%,
+    rgb(242 163 58 / 0.16)
+  );
+  transition: background 0.35s ease;
+}
+
+.watch-card:hover .watch-card-frame {
+  background: linear-gradient(
+    140deg,
+    var(--color-amber) 0%,
+    rgb(242 163 58 / 0.45) 30%,
+    rgb(255 255 255 / 0.1) 62%,
+    rgb(242 163 58 / 0.32) 100%
+  );
+}
+
+.watch-card-body {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+  background: linear-gradient(180deg, rgb(14 23 40 / 0.96), rgb(7 12 23 / 0.98));
+}
+
+.notch {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.notch-sm {
+  clip-path: polygon(
+    5px 0,
+    100% 0,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    0 100%,
+    0 5px
+  );
+}
+
+.plate {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.glow-amber {
+  transition:
+    filter 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.glow-amber:hover {
+  filter: drop-shadow(0 0 12px rgb(242 163 58 / 0.42));
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep focus rings visible inside clipped chamfered tabs. */
+.skills-tab:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: -3px;
+}
+
+/* Hero: one-time typed request line */
+.hero-type-text {
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: hero-type 0.95s steps(17, end) 0.55s forwards;
+}
+
+.hero-type-caret {
+  display: inline-block;
+  flex: none;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 3px;
+  background: var(--color-amber);
+  vertical-align: bottom;
+  animation:
+    hero-caret 0.8s steps(1) 0.55s 4,
+    hero-caret-fade 0.25s ease 3.85s forwards;
+}
+
+@keyframes hero-type {
+  to {
+    width: 17ch;
+  }
+}
+@keyframes hero-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes hero-caret-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Project request-flow diagram */
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.flow-step {
+  position: relative;
+  min-width: 0;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 1.625rem;
+  width: 1px;
+  height: 1.25rem;
+  background-image: linear-gradient(to bottom, rgb(242 163 58 / 0.6) 50%, transparent 50%);
+  background-size: 1px 8px;
+  animation: flow-dash-y 0.9s linear infinite;
+}
+
+.flow-node-icon {
+  animation: flow-node-pulse 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+}
+
+@keyframes flow-dash-y {
+  to {
+    background-position: 0 8px;
+  }
+}
+@keyframes flow-dash-x {
+  to {
+    background-position: 8px 0;
+  }
+}
+@keyframes flow-node-pulse {
+  0%,
+  16%,
+  100% {
+    border-color: rgb(242 163 58 / 0.25);
+    box-shadow: 0 0 0 0 rgb(242 163 58 / 0);
+  }
+  8% {
+    border-color: rgb(242 163 58 / 0.7);
+    box-shadow: 0 0 10px rgb(242 163 58 / 0.22);
+  }
+}
+
+@media (min-width: 640px) {
+  .flow-steps {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .flow-step {
+    flex: 1 1 0%;
+  }
+  .flow-step:not(:last-child)::after {
+    top: 50%;
+    left: 100%;
+    width: 1.5rem;
+    height: 1px;
+    transform: translateY(-50%);
+    background-image: linear-gradient(to right, rgb(242 163 58 / 0.6) 50%, transparent 50%);
+    background-size: 8px 1px;
+    animation-name: flow-dash-x;
+  }
+  .flow-steps-branch .flow-step {
+    flex: 0 1 17rem;
+  }
+}
+
+/* Lightbox */
+.lightbox-in {
+  animation: lightbox-fade 0.18s ease-out;
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Spotlight cursor — only mounted/enabled on fine-pointer devices. */
+@media (hover: hover) and (pointer: fine) {
+  html.watch-cursor,
+  html.watch-cursor * {
+    cursor: none !important;
+  }
+}
+
+.watch-cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+html[data-watch-cursor="off"] .watch-cursor-layer {
+  opacity: 0;
+}
+
+.watch-cursor-grid {
+  z-index: 0;
+  width: 720px;
+  height: 720px;
+  background-image:
+    radial-gradient(circle at center, rgb(242 163 58 / 0.08), transparent 58%),
+    linear-gradient(to right, rgb(242 163 58 / 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 163 58 / 0.24) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 36%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 36%, transparent 68%);
+  opacity: 0.45;
+}
+
+.watch-cursor-lamp {
+  z-index: 45;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(
+    circle,
+    rgb(242 163 58 / 0.16) 0%,
+    rgb(242 163 58 / 0.05) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+.watch-cursor-core {
+  z-index: 60;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgb(255 196 107 / 0.95);
+  box-shadow: 0 0 14px 4px rgb(242 163 58 / 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-orbit {
+    animation: none !important;
+  }
+  .hero-type-text {
+    width: auto;
+    animation: none;
+  }
+  .hero-type-caret {
+    display: none;
+  }
+  .flow-step:not(:last-child)::after,
+  .flow-node-icon,
+  .lightbox-in {
+    animation: none !important;
+  }
+  .watch-cursor-layer {
+    transition: none;
   }
   *,
   *::before,

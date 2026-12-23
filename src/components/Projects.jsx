@@ -6,7 +6,6 @@ import { PROJECTS } from '../data/data'
 export default function Projects() {
   return (
     <section id="projects" className="relative py-24 md:py-32">
-      <div className="absolute top-40 -left-40 -z-10 size-[30rem] rounded-full bg-lime/7 blur-[140px]" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Selected Work"
@@ -16,7 +15,7 @@ export default function Projects() {
 
         <div className="space-y-10 lg:space-y-14">
           {PROJECTS.map((project) => (
-            <Reveal key={project.id} y={56} amount={0.15}>
+            <Reveal key={project.id} y={40} amount={0.1}>
               <ProjectCard project={project} />
             </Reveal>
           ))}
