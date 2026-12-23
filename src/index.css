@@ -266,6 +266,82 @@ svg.lucide {
   }
 }
 
+/* Project request-flow diagram */
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.flow-step {
+  position: relative;
+  min-width: 0;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 1.625rem;
+  width: 1px;
+  height: 1.25rem;
+  background-image: linear-gradient(to bottom, rgb(242 163 58 / 0.6) 50%, transparent 50%);
+  background-size: 1px 8px;
+  animation: flow-dash-y 0.9s linear infinite;
+}
+
+.flow-node-icon {
+  animation: flow-node-pulse 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+}
+
+@keyframes flow-dash-y {
+  to {
+    background-position: 0 8px;
+  }
+}
+@keyframes flow-dash-x {
+  to {
+    background-position: 8px 0;
+  }
+}
+@keyframes flow-node-pulse {
+  0%,
+  16%,
+  100% {
+    border-color: rgb(242 163 58 / 0.25);
+    box-shadow: 0 0 0 0 rgb(242 163 58 / 0);
+  }
+  8% {
+    border-color: rgb(242 163 58 / 0.7);
+    box-shadow: 0 0 10px rgb(242 163 58 / 0.22);
+  }
+}
+
+@media (min-width: 640px) {
+  .flow-steps {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .flow-step {
+    flex: 1 1 0%;
+  }
+  .flow-step:not(:last-child)::after {
+    top: 50%;
+    left: 100%;
+    width: 1.5rem;
+    height: 1px;
+    transform: translateY(-50%);
+    background-image: linear-gradient(to right, rgb(242 163 58 / 0.6) 50%, transparent 50%);
+    background-size: 8px 1px;
+    animation-name: flow-dash-x;
+  }
+  .flow-steps-branch .flow-step {
+    flex: 0 1 17rem;
+  }
+}
+
 /* Spotlight cursor — only mounted/enabled on fine-pointer devices. */
 @media (hover: hover) and (pointer: fine) {
   html.watch-cursor,
@@ -341,6 +417,10 @@ html[data-watch-cursor="off"] .watch-cursor-layer {
   }
   .hero-type-caret {
     display: none;
+  }
+  .flow-step:not(:last-child)::after,
+  .flow-node-icon {
+    animation: none !important;
   }
   .watch-cursor-layer {
     transition: none;

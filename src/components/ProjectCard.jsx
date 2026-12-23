@@ -1,5 +1,6 @@
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react'
 import ProjectGallery from './ProjectGallery'
+import RequestFlow from './RequestFlow'
 import WatchCard from './ui/WatchCard'
 
 const highlightIcon = (
@@ -83,6 +84,10 @@ export default function ProjectCard({ project }) {
             </a>
           ) : null}
         </div>
+      </div>
+
+      <div className="relative mt-7">
+        <RequestFlow project={project} />
       </div>
 
       <div className="relative mt-8">
