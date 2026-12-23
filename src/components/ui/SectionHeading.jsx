@@ -6,23 +6,24 @@ export default function SectionHeading({ eyebrow, title, description, align = 'l
   return (
     <div className={`mb-14 md:mb-20 ${centered ? 'text-center' : ''}`}>
       <motion.p
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.5, ease: EASE }}
-        className={`flex items-center gap-2 font-mono text-sm tracking-widest text-mist uppercase ${
+        transition={{ duration: 0.45, ease: EASE }}
+        className={`flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-amber uppercase ${
           centered ? 'justify-center' : ''
         }`}
       >
-        <span className="inline-block size-1.5 rounded-full bg-lime" aria-hidden="true" />
+        <span className="h-px w-7 bg-amber/70" aria-hidden="true" />
         {eyebrow}
+        <span className="h-px w-7 bg-amber/70" aria-hidden="true" />
       </motion.p>
 
       <motion.h2
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
+        transition={{ duration: 0.6, delay: 0.06, ease: EASE }}
         className="mt-4 font-display text-4xl font-bold tracking-tight text-bone sm:text-5xl"
       >
         {title}
@@ -30,10 +31,10 @@ export default function SectionHeading({ eyebrow, title, description, align = 'l
 
       {description ? (
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
+          transition={{ duration: 0.6, delay: 0.12, ease: EASE }}
           className={`mt-4 max-w-2xl text-base leading-relaxed text-mist ${
             centered ? 'mx-auto' : ''
           }`}

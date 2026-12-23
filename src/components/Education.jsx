@@ -14,35 +14,33 @@ export default function Education() {
 
         <ol className="relative ml-3 max-w-3xl space-y-10 border-l border-white/10 pl-8 md:ml-6 md:pl-12">
           <span
-            className="absolute top-0 bottom-0 left-px w-px bg-gradient-to-b from-lime via-coral/60 to-transparent"
+            className="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-amber via-amber/30 to-transparent"
             aria-hidden="true"
           />
           {EDUCATION.map((entry, i) => (
-            <Reveal key={entry.id} delay={i * 0.1} y={40}>
+            <Reveal key={entry.id} delay={i * 0.08} y={32}>
               <li className="group relative">
                 <span
-                  className="absolute top-1.5 -left-[2.65rem] grid size-4 place-items-center rounded-full border-2 border-lime bg-ink shadow-[0_0_16px_rgb(198_255_74/0.35)] transition-transform duration-300 group-hover:scale-125 md:-left-[4.15rem]"
+                  className="absolute top-2 -left-[2.32rem] size-2.5 rotate-45 border border-amber bg-ink shadow-[0_0_12px_rgb(242_163_58/0.45)] transition-transform duration-300 group-hover:scale-125 md:-left-[3.32rem]"
                   aria-hidden="true"
-                >
-                  <span className="size-1 rounded-full bg-lime" />
-                </span>
+                />
 
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-carbon px-3 py-1 font-mono text-xs text-lime">
+                <p className="notch-sm inline-flex items-center gap-2 border border-amber/20 bg-carbon px-3 py-1 font-mono text-xs text-amber-soft">
                   <GraduationCap size={14} aria-hidden="true" />
                   {entry.period}
                 </p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-bone transition-colors duration-300 group-hover:text-lime sm:text-2xl">
+                <h3 className="mt-3 font-display text-xl font-semibold text-bone transition-colors duration-300 group-hover:text-amber sm:text-2xl">
                   {entry.degree}
                 </h3>
                 <p className="mt-1 text-sm text-mist">
-                  <span className="font-medium text-bone/80">{entry.org}</span>
+                  <span className="font-medium text-bone/85">{entry.org}</span>
                   <span className="mx-2 text-white/20">•</span>
                   {entry.place}
                 </p>
                 <ul className="mt-3 space-y-1.5">
                   {entry.points.map((point) => (
                     <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-mist">
-                      <span className="mt-2 size-1 shrink-0 rounded-full bg-coral" aria-hidden="true" />
+                      <span className="mt-2.5 h-px w-2.5 shrink-0 bg-amber/70" aria-hidden="true" />
                       {point}
                     </li>
                   ))}
@@ -52,24 +50,26 @@ export default function Education() {
           ))}
         </ol>
 
-        <Reveal delay={0.15}>
-          <div className="mt-16 flex flex-wrap items-center gap-4 rounded-2xl border border-white/8 bg-coal/70 p-6 md:max-w-3xl">
-            <p className="flex items-center gap-2 font-mono text-xs tracking-widest text-mist uppercase">
-              <Globe size={16} className="text-lime" aria-hidden="true" />
-              Languages
-            </p>
-            <ul className="flex flex-wrap gap-2.5">
-              {LANGUAGES.map((lang) => (
-                <li
-                  key={lang.name}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-sm text-bone/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-lime/40 hover:text-lime"
-                >
-                  <strong className="font-semibold">{lang.name}</strong>
-                  <span className="mx-1.5 text-white/25" aria-hidden="true">·</span>
-                  <span className="text-mist">{lang.level}</span>
-                </li>
-              ))}
-            </ul>
+        <Reveal delay={0.12}>
+          <div className="mt-16 md:max-w-3xl">
+            <div className="flex flex-wrap items-center gap-4 border border-white/10 bg-carbon p-6">
+              <p className="flex items-center gap-2 font-mono text-xs tracking-widest text-mist uppercase">
+                <Globe size={16} className="text-amber" aria-hidden="true" />
+                Languages
+              </p>
+              <ul className="flex flex-wrap gap-2.5">
+                {LANGUAGES.map((lang) => (
+                  <li
+                    key={lang.name}
+                    className="notch-sm border border-white/10 bg-white/[0.03] px-4 py-1.5 text-sm text-bone/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber/45 hover:text-amber"
+                  >
+                    <strong className="font-semibold">{lang.name}</strong>
+                    <span className="mx-1.5 text-white/25" aria-hidden="true">·</span>
+                    <span className="text-mist">{lang.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Reveal>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, useInView } from 'framer-motion'
+import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { ABOUT_SEGMENTS, STATS } from '../data/data'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
@@ -7,22 +7,25 @@ import Reveal from './ui/Reveal'
 function CountUp({ value, suffix = '', decimals = 0 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
-  const [display, setDisplay] = useState((0).toFixed(decimals))
+  const reduceMotion = useReducedMotion()
+  const [count, setCount] = useState(null)
 
   useEffect(() => {
-    if (!inView) return
+    if (reduceMotion || !inView) return
     const controls = animate(0, value, {
-      duration: 1.8,
+      duration: 1.5,
       ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(v.toFixed(decimals)),
+      onUpdate: (v) => setCount(v),
     })
     return () => controls.stop()
-  }, [inView, value, decimals])
+  }, [inView, value, reduceMotion])
+
+  const display = reduceMotion ? value : (count ?? 0)
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display}
-      <span className="text-lime">{suffix}</span>
+      {display.toFixed(decimals)}
+      <span className="text-amber">{suffix}</span>
     </span>
   )
 }
@@ -43,7 +46,10 @@ export default function About() {
                 <p key={i}>
                   {paragraph.map((segment, j) =>
                     segment.hl ? (
-                      <strong key={j} className="font-semibold text-bone underline decoration-lime/60 decoration-2 underline-offset-4">
+                      <strong
+                        key={j}
+                        className="font-semibold text-bone decoration-amber/70 decoration-1 underline underline-offset-[6px]"
+                      >
                         {segment.t}
                       </strong>
                     ) : (
@@ -57,8 +63,8 @@ export default function About() {
 
           <ul className="grid grid-cols-2 gap-4 self-center">
             {STATS.map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 0.08}>
-                <li className="group h-full rounded-2xl border border-white/8 bg-coal/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-lime/30 hover:shadow-[0_8px_32px_rgb(198_255_74/0.08)]">
+              <Reveal key={stat.label} delay={i * 0.07} className="h-full">
+                <li className="h-full border border-white/10 bg-carbon p-5">
                   <p className="font-display text-3xl font-bold text-bone sm:text-4xl">
                     <CountUp value={stat.value} suffix={stat.suffix} decimals={stat.decimals} />
                   </p>

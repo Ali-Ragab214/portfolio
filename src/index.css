@@ -1,21 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #07070c;
-  --color-coal: #0d0d15;
-  --color-carbon: #14141f;
-  --color-bone: #f2f2ec;
-  --color-mist: #9b9eab;
-  --color-lime: #c6ff4a;
-  --color-coral: #ff6b57;
+  --color-ink: #04070f;
+  --color-coal: #0a101c;
+  --color-carbon: #101a2c;
+  --color-bone: #f2ede3;
+  --color-mist: #b9c4d6;
+  --color-amber: #f2a33c;
+  --color-amber-soft: #ffc46b;
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-float-slow: float-slow 11s ease-in-out infinite;
-  --animate-float-slower: float-slow 16s ease-in-out -6s infinite reverse;
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-orbit: orbit 90s linear infinite;
 
   @keyframes marquee {
     from {
@@ -25,13 +24,9 @@
       transform: translateX(-50%);
     }
   }
-  @keyframes float-slow {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(4%, -6%, 0) scale(1.08);
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
     }
   }
 }
@@ -39,18 +34,28 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  background-color: var(--color-ink);
 }
 
 body {
   background-color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse 85% 50% at 50% -12%, rgb(242 163 58 / 0.07), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 92% 18%, rgb(64 92 146 / 0.11), transparent 68%);
+  background-attachment: fixed;
   color: var(--color-bone);
   font-family: var(--font-body);
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--color-lime);
+  background-color: var(--color-amber);
   color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
@@ -60,19 +65,23 @@ body {
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--color-mist) 30%, transparent);
-  border-radius: 8px;
+  background: rgb(154 166 186 / 0.28);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--color-lime) 55%, transparent);
+  background: rgb(242 163 58 / 0.6);
+}
+
+svg.lucide {
+  stroke-width: 1.6;
 }
 
 @utility text-gradient {
   background-image: linear-gradient(
     100deg,
-    var(--color-lime) 5%,
-    #eaffb0 45%,
-    var(--color-coral) 95%
+    var(--color-amber-soft) 0%,
+    var(--color-amber) 56%,
+    #c47c22 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -80,21 +89,69 @@ body {
 }
 
 @utility glass {
-  background-color: color-mix(in oklab, var(--color-coal) 72%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  background-color: color-mix(in oklab, var(--color-ink) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-@utility bg-grid {
+@utility night-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgb(242 163 58 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 163 58 / 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
+}
+
+.notch {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.notch-sm {
+  clip-path: polygon(
+    5px 0,
+    100% 0,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    0 100%,
+    0 5px
+  );
+}
+
+.plate {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.glow-amber {
+  transition:
+    filter 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.glow-amber:hover {
+  filter: drop-shadow(0 0 12px rgb(242 163 58 / 0.42));
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-orbit {
+    animation: none !important;
   }
   *,
   *::before,
