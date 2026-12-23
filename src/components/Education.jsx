@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { GraduationCap, Globe } from 'lucide-react'
 import { EDUCATION, LANGUAGES } from '../data/data'
 import SectionHeading from './ui/SectionHeading'
@@ -5,6 +7,18 @@ import Reveal from './ui/Reveal'
 import WatchCard from './ui/WatchCard'
 
 export default function Education() {
+  const timelineRef = useRef(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 82%', 'end 58%'],
+  })
+  const smoothedProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    mass: 0.35,
+  })
+
   return (
     <section id="education" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -13,9 +27,13 @@ export default function Education() {
           title="Where the foundation was built."
         />
 
-        <ol className="relative ml-3 max-w-3xl space-y-10 border-l border-white/10 pl-8 md:ml-6 md:pl-12">
-          <span
-            className="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-amber via-amber/30 to-transparent"
+        <ol
+          ref={timelineRef}
+          className="relative ml-3 max-w-3xl space-y-10 border-l border-white/10 pl-8 md:ml-6 md:pl-12"
+        >
+          <motion.span
+            className="absolute top-0 bottom-0 -left-px w-px origin-top bg-gradient-to-b from-amber via-amber/80 to-amber/40"
+            style={{ scaleY: reduceMotion ? 1 : smoothedProgress }}
             aria-hidden="true"
           />
           {EDUCATION.map((entry, i) => (
