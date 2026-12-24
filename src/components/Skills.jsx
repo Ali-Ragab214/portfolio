@@ -207,7 +207,7 @@ export default function Skills() {
                   className={`skills-tab notch-sm inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 font-mono text-xs transition-colors duration-200 ${
                     selected
                       ? 'border-amber/60 bg-amber/10 text-amber'
-                      : 'border-white/10 bg-white/[0.02] text-mist hover:border-amber/35 hover:text-bone'
+                      : 'border-line bg-panel text-mist hover:border-amber/35 hover:text-bone'
                   }`}
                 >
                   <Icon size={14} aria-hidden="true" />
@@ -244,7 +244,7 @@ export default function Skills() {
 
                       return (
                         <li key={skill}>
-                          <span className="notch-sm inline-flex items-center gap-2 border border-white/10 bg-white/[0.025] px-3 py-1.5 text-[13px] font-medium text-mist transition-all duration-200 hover:-translate-y-0.5 hover:border-amber/50 hover:text-amber">
+                          <span className="notch-sm inline-flex items-center gap-2 border border-line bg-panel px-3 py-1.5 text-[13px] font-medium text-mist transition-all duration-200 hover:-translate-y-0.5 hover:border-amber/50 hover:text-amber">
                             <Icon
                               size={14}
                               strokeWidth={1.8}

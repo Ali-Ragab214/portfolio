@@ -8,10 +8,10 @@ export const PROFILE = {
   name: "Ali Ragab Ghonim",
   firstName: "Ali",
   monogram: "AG",
-  title: "Software Engineer",
+  title: "Software Engineer | Java & Spring Boot",
   specialties: "Java 17/21 · Spring Boot 4 · System Design · AI Integration",
   tagline:
-    "Full-Stack Software Engineer with a strong backend specialization in Java and Spring. I’m passionate about designing and building scalable, secure, and maintainable backend systems using the Spring ecosystem, where I focus on clean architecture, RESTful APIs, and production-ready code. Alongside my backend expertise, I have full-stack experience and enjoy working across multiple tech stacks, including Laravel, Rails, .NET, and NestJS, driven by an open-source mindset and a continuous curiosity to learn and adapt. I care deeply about writing clean, testable code and building systems that are reliable, scalable, and ready for real-world use.",
+    "I build reliable and scalable software solutions using Java, Spring Boot, and modern technologies, with a focus on clean architecture, performance, and solving real-world engineering challenges.",
   location: "Menoufia, Egypt",
   email: "alighonim78@gmail.com",
   phone: "+201017040332",
@@ -64,14 +64,14 @@ export const ABOUT_SEGMENTS = [
   [
     { t: "Hands-on experience designing and developing " },
     { t: "multi-tenant SaaS applications", hl: true },
-    { t: ", schema-per-tenant architecture, stateless JWT (RS256) authentication, concurrency-safe operations, and 70+ REST endpoints backed by 300+ automated tests. Graduate of " },
+    { t: ", schema-per-tenant architecture, stateless JWT (RS256) authentication, concurrency-safe operations, and 70+ REST endpoints on the StockSavvy platform, backed by 300+ automated tests. Graduate of " },
     { t: "ITI's Open Source Application Development Track", hl: true },
     { t: " (9-month intensive program), with experience in Spring AI, RAG pipelines, and human-in-the-loop LLM agents." },
   ],
 ]
 
 export const STATS = [
-  { value: 70, suffix: "+", decimals: 0, label: "REST endpoints designed & documented" },
+  { value: 70, suffix: "+", decimals: 0, label: "REST endpoints on the StockSavvy platform" },
   { value: 300, suffix: "+", decimals: 0, label: "Automated tests on the StockSavvy platform" },
   { value: 9, suffix: "-mo", decimals: 0, label: "Intensive ITI Open Source training" },
   { value: 3.3, suffix: "/4", decimals: 1, label: "GPA — B.Sc. Mathematics & CS" },

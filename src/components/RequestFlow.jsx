@@ -46,9 +46,12 @@ function FlowStep({ step, index }) {
   const Icon = step.icon
 
   return (
-    <li className="flow-step" style={{ '--i': index }}>
-      <div className="flow-node flex h-full items-center gap-2.5 border border-white/10 bg-carbon/80 px-3 py-2.5">
-        <span className="flow-node-icon grid size-7 shrink-0 place-items-center border border-amber/25 bg-amber/10 text-amber">
+    <li className="flow-step">
+      <div className="flow-node flex h-full items-center gap-2.5 border border-line bg-carbon/80 px-3 py-2.5">
+        <span
+          className="flow-node-icon grid size-7 shrink-0 place-items-center border border-amber/25 bg-amber/10 text-amber"
+          style={{ animationDelay: `${index * 0.22}s` }}
+        >
           <Icon size={14} aria-hidden="true" />
         </span>
         <span className="min-w-0">
@@ -69,7 +72,7 @@ export default function RequestFlow({ project }) {
   if (!flow) return null
 
   return (
-    <figure className="plate border border-white/10 bg-ink/45 p-4 sm:p-5">
+    <figure className="plate border border-line bg-ink/45 p-4 sm:p-5">
       <figcaption className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-amber-soft uppercase">
         <Route size={13} aria-hidden="true" />
         Request flow
@@ -82,7 +85,7 @@ export default function RequestFlow({ project }) {
       </ol>
 
       {flow.branch ? (
-        <div className="mt-5 border-t border-white/[0.08] pt-4">
+        <div className="mt-5 border-t border-line pt-4">
           <p className="font-mono text-[10px] tracking-[0.18em] text-mist uppercase">
             {flow.branch.label}
           </p>

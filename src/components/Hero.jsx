@@ -27,7 +27,7 @@ export default function Hero() {
     <section id="home" className="relative flex min-h-screen flex-col overflow-hidden pt-16 md:pt-20">
       {/* abstract watch-dial backdrop, original geometry */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgb(242_163_58/0.09),transparent_62%)]" />
+        <div className="absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 hero-glow" />
         <svg
           viewBox="0 0 600 600"
           fill="none"
@@ -98,7 +98,7 @@ export default function Hero() {
             <Magnetic>
               <a
                 href="#projects"
-                className="notch glow-amber group inline-flex items-center gap-2 bg-amber px-7 py-3.5 font-semibold text-ink hover:bg-amber-soft"
+                className="notch glow-amber group inline-flex items-center gap-2 bg-amber px-7 py-3.5 font-semibold text-on-amber hover:bg-amber-soft"
               >
                 View Projects
                 <ArrowDown size={18} className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -108,7 +108,7 @@ export default function Hero() {
               <a
                 href={PROFILE.cvPath}
                 download
-                className="notch inline-flex items-center gap-2 border border-white/15 bg-white/[0.02] px-7 py-3.5 font-semibold text-bone transition-colors duration-300 hover:border-amber/60 hover:text-amber"
+                className="notch inline-flex items-center gap-2 border border-line-strong bg-panel px-7 py-3.5 font-semibold text-bone transition-colors duration-300 hover:border-amber/60 hover:text-amber"
               >
                 <Download size={18} aria-hidden="true" />
                 Download CV
@@ -125,7 +125,7 @@ export default function Hero() {
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel={href.startsWith('http') ? 'noreferrer' : undefined}
                     aria-label={label}
-                    className="notch-sm grid size-11 place-items-center border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
+                    className="notch-sm grid size-11 place-items-center border border-line text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
                   >
                     <Icon size={18} aria-hidden="true" />
                   </a>
@@ -172,13 +172,13 @@ export default function Hero() {
             transition={{ delay: 0.95, duration: 0.55, ease: EASE }}
             className="notch-sm absolute top-8 -right-3 border border-amber/35 bg-ink/90 px-4 py-2 font-mono text-xs text-amber-soft sm:-right-6"
           >
-            spring boot 3.x
+            spring boot 4.x
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.55, ease: EASE }}
-            className="notch-sm absolute bottom-10 -left-3 border border-white/15 bg-ink/90 px-4 py-2 font-mono text-xs text-bone/80 sm:-left-6"
+            className="notch-sm absolute bottom-10 -left-3 border border-line-strong bg-ink/90 px-4 py-2 font-mono text-xs text-bone/80 sm:-left-6"
           >
             system design
           </motion.div>
@@ -190,7 +190,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.7 }}
-        className="relative border-y border-white/8 py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+        className="relative border-y border-line py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
         aria-hidden="true"
       >
         <div className="flex w-max animate-marquee gap-8">

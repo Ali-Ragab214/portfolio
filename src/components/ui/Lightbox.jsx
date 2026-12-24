@@ -88,9 +88,9 @@ export default function Lightbox({ project, images, index, setIndex, onClose }) 
         aria-modal="true"
         aria-label={`${project.title} screenshot viewer`}
         tabIndex={-1}
-        className="plate flex max-h-[92vh] w-full max-w-5xl flex-col border border-amber/25 bg-ink shadow-[0_0_40px_rgb(0_0_0/0.55)]"
+        className="plate flex max-h-[92vh] w-full max-w-5xl flex-col border border-amber/25 bg-ink lightbox-panel"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-carbon/80 px-3 py-2 sm:px-4">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-carbon/80 px-3 py-2 sm:px-4">
           <p className="min-w-0 truncate font-mono text-[11px] tracking-wider text-amber-soft uppercase">
             {project.title} <span className="text-mist/50">/</span>{' '}
             <span className="text-mist">
@@ -105,7 +105,7 @@ export default function Lightbox({ project, images, index, setIndex, onClose }) 
                   type="button"
                   onClick={() => setIndex((i) => (i - 1 + count) % count)}
                   aria-label="Previous screenshot"
-                  className={`${control} border-white/10 text-mist hover:border-amber/50 hover:text-amber`}
+                  className={`${control} border-line text-mist hover:border-amber/50 hover:text-amber`}
                 >
                   <ChevronLeft size={16} aria-hidden="true" />
                 </button>
@@ -113,7 +113,7 @@ export default function Lightbox({ project, images, index, setIndex, onClose }) 
                   type="button"
                   onClick={() => setIndex((i) => (i + 1) % count)}
                   aria-label="Next screenshot"
-                  className={`${control} border-white/10 text-mist hover:border-amber/50 hover:text-amber`}
+                  className={`${control} border-line text-mist hover:border-amber/50 hover:text-amber`}
                 >
                   <ChevronRight size={16} aria-hidden="true" />
                 </button>
@@ -124,14 +124,14 @@ export default function Lightbox({ project, images, index, setIndex, onClose }) 
               type="button"
               onClick={onClose}
               aria-label="Close screenshot viewer"
-              className={`${control} border-amber/35 bg-amber/10 text-amber hover:bg-amber hover:text-ink`}
+              className={`${control} border-amber/35 bg-amber/10 text-amber hover:bg-amber hover:text-on-amber`}
             >
               <X size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#02050c] p-3 sm:p-5">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-stage p-3 sm:p-5">
           {failed ? (
             <div className="flex min-h-64 flex-col items-center justify-center gap-3 px-6 py-16 text-mist">
               <ImageOff size={32} className="text-amber/70" aria-hidden="true" />
@@ -152,7 +152,7 @@ export default function Lightbox({ project, images, index, setIndex, onClose }) 
           )}
         </div>
 
-        <p className="border-t border-white/10 px-3 py-2 font-mono text-[10px] tracking-wider text-mist sm:px-4">
+        <p className="border-t border-line px-3 py-2 font-mono text-[10px] tracking-wider text-mist sm:px-4">
           Esc to close{count > 1 ? ' · ← → to browse' : ''}
         </p>
       </div>

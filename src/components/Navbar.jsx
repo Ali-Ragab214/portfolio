@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, Menu, X } from 'lucide-react'
+import { Download, Menu, Moon, Sun, X } from 'lucide-react'
 import { NAV_LINKS, PROFILE } from '../data/data'
+import { applyTheme, getInitialTheme, getStoredTheme, rememberTheme } from '../theme'
 import { EASE } from './ui/motion'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(() =>
+    typeof window === 'undefined' ? 'dark' : getInitialTheme(),
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -14,6 +18,25 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: light)')
+    const onSystemChange = (event) => {
+      if (getStoredTheme()) return
+      const next = event.matches ? 'light' : 'dark'
+      applyTheme(next)
+      setTheme(next)
+    }
+    media.addEventListener('change', onSystemChange)
+    return () => media.removeEventListener('change', onSystemChange)
+  }, [])
+
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    applyTheme(next)
+    rememberTheme(next)
+    setTheme(next)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -34,7 +57,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'glass border-b border-white/8' : 'border-b border-transparent'
+        scrolled ? 'glass border-b border-line' : 'border-b border-transparent'
       }`}
     >
       <div
@@ -51,7 +74,7 @@ export default function Navbar() {
           href="#home"
           className="group flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-bone"
         >
-          <span className="notch-sm grid size-9 place-items-center border border-amber/40 bg-carbon font-mono text-xs text-amber transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-ink">
+          <span className="notch-sm grid size-9 place-items-center border border-amber/40 bg-carbon font-mono text-xs text-amber transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-on-amber">
             {PROFILE.monogram}
             <span className="sr-only">— home</span>
           </span>
@@ -74,11 +97,25 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            className="notch-sm grid size-10 place-items-center border border-line bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber"
+          >
+            {theme === 'light' ? (
+              <Moon size={18} aria-hidden="true" />
+            ) : (
+              <Sun size={18} aria-hidden="true" />
+            )}
+          </button>
+
           <a
             href={PROFILE.cvPath}
             download
-            className="notch-sm glow-amber hidden items-center gap-2 bg-amber px-4 py-2 text-sm font-semibold text-ink hover:bg-amber-soft sm:inline-flex"
+            className="notch-sm glow-amber hidden items-center gap-2 bg-amber px-4 py-2 text-sm font-semibold text-on-amber hover:bg-amber-soft sm:inline-flex"
           >
             <Download size={16} aria-hidden="true" />
             Resume
@@ -90,7 +127,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="notch-sm grid size-10 place-items-center border border-white/10 bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber lg:hidden"
+            className="notch-sm grid size-10 place-items-center border border-line bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber lg:hidden"
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -127,7 +164,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="group flex w-full items-baseline gap-4 border-b border-white/8 py-4 font-display text-3xl font-semibold text-bone transition-colors hover:text-amber"
+                    className="group flex w-full items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-semibold text-bone transition-colors hover:text-amber"
                   >
                     <span className="font-mono text-xs text-amber">0{i + 1}</span>
                     {link.label}
@@ -145,7 +182,7 @@ export default function Navbar() {
                   href={PROFILE.cvPath}
                   download
                   onClick={() => setOpen(false)}
-                  className="notch glow-amber inline-flex items-center gap-2 bg-amber px-6 py-3 font-semibold text-ink hover:bg-amber-soft"
+                  className="notch glow-amber inline-flex items-center gap-2 bg-amber px-6 py-3 font-semibold text-on-amber hover:bg-amber-soft"
                 >
                   <Download size={18} aria-hidden="true" />
                   Download CV
