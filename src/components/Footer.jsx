@@ -11,7 +11,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative z-10 border-t border-white/8 py-10">
+    <footer className="relative z-10 border-t border-line py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 sm:flex-row sm:px-8">
         <div className="text-center sm:text-left">
           <p className="font-display font-semibold text-bone">
@@ -29,7 +29,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub profile"
-            className="notch-sm grid size-10 place-items-center border border-white/10 text-mist transition-all duration-300 hover:border-amber/60 hover:text-amber"
+            className="notch-sm grid size-10 place-items-center border border-line text-mist transition-all duration-300 hover:border-amber/60 hover:text-amber"
           >
             <Github size={17} aria-hidden="true" />
           </a>
@@ -38,7 +38,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn profile"
-            className="notch-sm grid size-10 place-items-center border border-white/10 text-mist transition-all duration-300 hover:border-amber/60 hover:text-amber"
+            className="notch-sm grid size-10 place-items-center border border-line text-mist transition-all duration-300 hover:border-amber/60 hover:text-amber"
           >
             <Linkedin size={17} aria-hidden="true" />
           </a>
@@ -48,7 +48,7 @@ export default function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="notch-sm glow-amber grid size-11 place-items-center border border-white/10 bg-carbon text-bone transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-ink"
+              className="notch-sm glow-amber grid size-11 place-items-center border border-line bg-carbon text-bone transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-on-amber"
             >
               <ArrowUp size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
             </button>

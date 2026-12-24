@@ -14,7 +14,7 @@ function Stage({ src, alt, badge, total, onOpen }) {
       aria-label={`Open ${alt} in full-screen viewer`}
       className="group/shot block w-full text-left"
     >
-      <span className="plate relative block w-full bg-white/10 p-px">
+      <span className="plate relative block w-full bg-line-strong p-px">
         <span className="plate relative block overflow-hidden bg-carbon">
           {failed ? (
             <span className="night-grid flex aspect-video w-full flex-col items-center justify-center gap-2 text-mist/60">
@@ -36,7 +36,7 @@ function Stage({ src, alt, badge, total, onOpen }) {
             />
           )}
 
-          <span className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1.5 border border-white/15 bg-ink/85 px-2 py-1 font-mono text-[10px] tracking-wider text-bone/85 uppercase">
+          <span className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1.5 border border-line-strong bg-ink/85 px-2 py-1 font-mono text-[10px] tracking-wider text-bone/85 uppercase">
             <Maximize2 size={12} className="text-amber" aria-hidden="true" />
             <span className="hidden sm:inline">expand</span>
           </span>
@@ -65,7 +65,7 @@ function Thumb({ src, alt, active, onSelect }) {
     >
       <span
         className={`plate relative block w-full p-px transition-colors duration-200 ${
-          active ? 'bg-amber/70' : 'bg-white/10 hover:bg-amber/40'
+          active ? 'bg-amber/70' : 'bg-line-strong hover:bg-amber/40'
         }`}
       >
         <span className="plate block overflow-hidden bg-carbon">
@@ -95,9 +95,9 @@ function Thumb({ src, alt, active, onSelect }) {
 
 function Placeholder({ label }) {
   return (
-    <div className="plate night-grid relative aspect-video overflow-hidden border border-dashed border-white/12 bg-carbon">
+    <div className="plate night-grid relative aspect-video overflow-hidden border border-dashed border-line-strong bg-carbon">
       <div
-        className="absolute inset-0 bg-gradient-to-br from-amber/10 via-transparent to-white/[0.02]"
+        className="absolute inset-0 bg-gradient-to-br from-amber/10 via-transparent to-panel"
         aria-hidden="true"
       />
       <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">

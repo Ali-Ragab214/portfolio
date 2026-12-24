@@ -29,7 +29,7 @@ export default function Education() {
 
         <ol
           ref={timelineRef}
-          className="relative ml-3 max-w-3xl space-y-10 border-l border-white/10 pl-8 md:ml-6 md:pl-12"
+          className="relative ml-3 max-w-3xl space-y-10 border-l border-line pl-8 md:ml-6 md:pl-12"
         >
           <motion.span
             className="absolute top-0 bottom-0 -left-px w-px origin-top bg-gradient-to-b from-amber via-amber/80 to-amber/40"
@@ -40,7 +40,7 @@ export default function Education() {
             <Reveal key={entry.id} delay={i * 0.08} y={32}>
               <li className="group relative">
                 <span
-                  className="absolute top-2 -left-[2.32rem] size-2.5 rotate-45 border border-amber bg-ink shadow-[0_0_12px_rgb(242_163_58/0.45)] transition-transform duration-300 group-hover:scale-125 md:-left-[3.32rem]"
+                  className="absolute top-2 -left-[2.32rem] size-2.5 rotate-45 border border-amber bg-ink edu-marker transition-transform duration-300 group-hover:scale-125 md:-left-[3.32rem]"
                   aria-hidden="true"
                 />
 
@@ -53,7 +53,7 @@ export default function Education() {
                 </h3>
                 <p className="mt-1 text-sm text-mist">
                   <span className="font-medium text-bone/85">{entry.org}</span>
-                  <span className="mx-2 text-white/20">•</span>
+                  <span className="mx-2 text-line-strong">•</span>
                   {entry.place}
                 </p>
                 <ul className="mt-3 space-y-1.5">
@@ -80,10 +80,10 @@ export default function Education() {
                 {LANGUAGES.map((lang) => (
                   <li
                     key={lang.name}
-                    className="notch-sm border border-white/10 bg-white/[0.03] px-4 py-1.5 text-sm text-bone/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber/45 hover:text-amber"
+                    className="notch-sm border border-line bg-panel px-4 py-1.5 text-sm text-bone/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber/45 hover:text-amber"
                   >
                     <strong className="font-semibold">{lang.name}</strong>
-                    <span className="mx-1.5 text-white/25" aria-hidden="true">·</span>
+                    <span className="mx-1.5 text-line-strong" aria-hidden="true">·</span>
                     <span className="text-mist">{lang.level}</span>
                   </li>
                 ))}

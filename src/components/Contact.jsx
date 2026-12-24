@@ -63,7 +63,7 @@ function EmailCard({ channel }) {
         type="button"
         onClick={copyEmail}
         aria-label={copied ? 'Email copied' : 'Copy email address'}
-        className="notch-sm ml-auto grid size-9 shrink-0 place-items-center border border-white/10 text-mist transition-colors hover:border-amber/50 hover:text-amber"
+        className="notch-sm ml-auto grid size-9 shrink-0 place-items-center border border-line text-mist transition-colors hover:border-amber/50 hover:text-amber"
       >
         {copied ? <Check size={15} className="text-amber" aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
       </button>
@@ -80,7 +80,7 @@ function ChannelCard({ channel }) {
     <>
       <span
         className={`notch-sm grid size-11 shrink-0 place-items-center border ${
-          isAccent ? 'border-amber/25 bg-amber/10 text-amber' : 'border-white/12 bg-white/[0.03] text-bone'
+          isAccent ? 'border-amber/25 bg-amber/10 text-amber' : 'border-line-strong bg-panel text-bone'
         }`}
       >
         <channel.Icon size={18} aria-hidden="true" />
@@ -109,7 +109,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-24 md:py-36">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_45%,rgb(242_163_58/0.07),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 contact-glow"
         aria-hidden="true"
       />
 
@@ -152,7 +152,7 @@ export default function Contact() {
             <Magnetic strength={0.35}>
               <a
                 href={SOCIALS.email}
-                className="notch glow-amber inline-flex items-center gap-2.5 bg-amber px-9 py-4 font-display text-lg font-bold text-ink hover:bg-amber-soft"
+                className="notch glow-amber inline-flex items-center gap-2.5 bg-amber px-9 py-4 font-display text-lg font-bold text-on-amber hover:bg-amber-soft"
               >
                 <Mail size={20} aria-hidden="true" />
                 Say Hello
@@ -177,7 +177,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
-                className="notch-sm grid size-12 place-items-center border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
+                className="notch-sm grid size-12 place-items-center border border-line text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
               >
                 <Github size={20} aria-hidden="true" />
               </a>
@@ -188,7 +188,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
-                className="notch-sm grid size-12 place-items-center border border-white/10 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
+                className="notch-sm grid size-12 place-items-center border border-line text-mist transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber"
               >
                 <Linkedin size={20} aria-hidden="true" />
               </a>

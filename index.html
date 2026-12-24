@@ -2,13 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply the saved/system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('ali-portfolio-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+        } catch (e) {}
+      })()
+    </script>
     <link rel="icon" type="image/webp" href="/favicon.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Ali Ragab Ghonim — Software Engineer specializing in Java 17/21, Spring Boot 4, Spring Security, full-stack development, multi-tenant SaaS, and Clean Architecture. 70+ REST endpoints, 300+ automated tests, and hands-on Spring AI / RAG experience."
+      content="Ali Ragab Ghonim — Software Engineer specializing in Java 17/21, Spring Boot 4, Spring Security, full-stack development, multi-tenant SaaS, and Clean Architecture. 70+ REST endpoints and 300+ automated tests on the StockSavvy platform, plus hands-on Spring AI / RAG experience."
     />
-    <title>Ali Ragab Ghonim — Software Engineer | Java 17/21, Spring Boot 4, Full-Stack &amp; AI Integration</title>
+    <title>Ali Ragab Ghonim — Software Engineer | Java &amp; Spring Boot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

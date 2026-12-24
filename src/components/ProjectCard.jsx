@@ -44,7 +44,7 @@ export default function ProjectCard({ project }) {
           {project.stack.map((tech) => (
             <li
               key={tech}
-              className="notch-sm border border-white/10 bg-carbon px-2.5 py-1 font-mono text-[11px] text-bone/75 transition-colors duration-200 hover:border-amber/45 hover:text-amber"
+              className="notch-sm border border-line bg-carbon px-2.5 py-1 font-mono text-[11px] text-bone/75 transition-colors duration-200 hover:border-amber/45 hover:text-amber"
             >
               {tech}
             </li>
@@ -57,7 +57,7 @@ export default function ProjectCard({ project }) {
               href={project.repo}
               target="_blank"
               rel="noreferrer"
-              className="notch glow-amber inline-flex items-center gap-2 bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:bg-amber-soft"
+              className="notch glow-amber inline-flex items-center gap-2 bg-amber px-5 py-2.5 text-sm font-semibold text-on-amber hover:bg-amber-soft"
             >
               <Github size={16} aria-hidden="true" />
               Source code
@@ -65,7 +65,7 @@ export default function ProjectCard({ project }) {
             </a>
           ) : (
             <span
-              className="notch-sm inline-flex cursor-not-allowed items-center gap-2 border border-dashed border-white/15 px-5 py-2.5 text-sm font-medium text-mist/60"
+              className="notch-sm inline-flex cursor-not-allowed items-center gap-2 border border-dashed border-line-strong px-5 py-2.5 text-sm font-medium text-mist/60"
               title="Repository will be published soon"
             >
               <Github size={16} aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function ProjectCard({ project }) {
               href={project.demo}
               target="_blank"
               rel="noreferrer"
-              className="notch inline-flex items-center gap-2 border border-white/15 px-5 py-2.5 text-sm font-semibold text-bone transition-colors duration-300 hover:border-amber/60 hover:text-amber"
+              className="notch inline-flex items-center gap-2 border border-line-strong px-5 py-2.5 text-sm font-semibold text-bone transition-colors duration-300 hover:border-amber/60 hover:text-amber"
             >
               <ExternalLink size={16} aria-hidden="true" />
               Live demo
