@@ -50,11 +50,11 @@ function EmailCard({ channel }) {
       <span className="notch-sm grid size-11 shrink-0 place-items-center border border-amber/25 bg-amber/10 text-amber">
         <channel.Icon size={18} aria-hidden="true" />
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <p className="font-mono text-xs tracking-widest text-mist uppercase">{channel.label}</p>
         <a
           href={channel.href}
-          className="block truncate text-sm font-medium text-bone transition-colors hover:text-amber"
+          className="block break-words text-sm font-medium text-bone transition-colors hover:text-amber [overflow-wrap:anywhere]"
         >
           {channel.value}
         </a>
