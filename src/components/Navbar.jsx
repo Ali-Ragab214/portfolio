@@ -52,87 +52,91 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <motion.header
-      initial={{ y: -64, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: EASE }}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'glass border-b border-line' : 'border-b border-transparent'
-      }`}
-    >
-      <div
-        className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber/40 to-transparent transition-opacity duration-500 ${
-          scrolled ? 'opacity-100' : 'opacity-0'
+    <>
+      <motion.header
+        initial={{ y: -64, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: EASE }}
+        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-300 ${
+          scrolled
+            ? 'border-b border-line bg-ink/95 backdrop-blur-xl'
+            : 'border-b border-transparent'
         }`}
-        aria-hidden="true"
-      />
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 md:h-20"
       >
-        <a
-          href="#home"
-          className="group flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-bone"
+        <div
+          className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber/40 to-transparent transition-opacity duration-500 ${
+            scrolled ? 'opacity-100' : 'opacity-0'
+          }`}
+          aria-hidden="true"
+        />
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 md:h-20"
         >
-          <span className="notch-sm grid size-9 place-items-center border border-amber/40 bg-carbon font-mono text-xs text-amber transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-on-amber">
-            {PROFILE.monogram}
-            <span className="sr-only">— home</span>
-          </span>
-          <span>
-            ali<span className="text-amber">.</span>ghonim
-          </span>
-        </a>
-
-        <ul className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="group relative py-2 text-sm font-medium text-mist transition-colors hover:text-bone"
-              >
-                {link.label}
-                <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-amber transition-transform duration-300 group-hover:scale-x-100" />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            className="notch-sm grid size-10 place-items-center border border-line bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber"
-          >
-            {theme === 'light' ? (
-              <Moon size={18} aria-hidden="true" />
-            ) : (
-              <Sun size={18} aria-hidden="true" />
-            )}
-          </button>
-
           <a
-            href={PROFILE.cvPath}
-            download
-            className="notch-sm glow-amber hidden items-center gap-2 bg-amber px-4 py-2 text-sm font-semibold text-on-amber hover:bg-amber-soft sm:inline-flex"
+            href="#home"
+            className="group flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-bone"
           >
-            <Download size={16} aria-hidden="true" />
-            Resume
+            <span className="notch-sm grid size-9 place-items-center border border-amber/40 bg-carbon font-mono text-xs text-amber transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-on-amber">
+              {PROFILE.monogram}
+              <span className="sr-only">— home</span>
+            </span>
+            <span>
+              ali<span className="text-amber">.</span>ghonim
+            </span>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="notch-sm grid size-10 place-items-center border border-line bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber lg:hidden"
-          >
-            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          </button>
-        </div>
-      </nav>
+          <ul className="hidden items-center gap-7 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="group relative py-2 text-sm font-medium text-mist transition-colors hover:text-bone"
+                >
+                  {link.label}
+                  <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-amber transition-transform duration-300 group-hover:scale-x-100" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              className="notch-sm grid size-10 place-items-center border border-line bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber"
+            >
+              {theme === 'light' ? (
+                <Moon size={18} aria-hidden="true" />
+              ) : (
+                <Sun size={18} aria-hidden="true" />
+              )}
+            </button>
+
+            <a
+              href={PROFILE.cvPath}
+              download
+              className="notch-sm glow-amber hidden items-center gap-2 bg-amber px-4 py-2 text-sm font-semibold text-on-amber hover:bg-amber-soft sm:inline-flex"
+            >
+              <Download size={16} aria-hidden="true" />
+              Resume
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className="notch-sm grid size-10 place-items-center border border-line bg-carbon text-bone transition-colors hover:border-amber/50 hover:text-amber lg:hidden"
+            >
+              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
+        </nav>
+      </motion.header>
 
       <AnimatePresence>
         {open && (
@@ -142,7 +146,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="glass fixed inset-0 top-16 z-40 lg:hidden"
+            className="fixed inset-0 top-16 z-50 bg-ink md:top-20 lg:hidden"
           >
             <motion.ul
               initial="closed"
@@ -192,6 +196,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   )
 }
